@@ -1,0 +1,839 @@
+<html manifest="mr.appcache">
+<!-- # /* ex: set fenc=utf-8 expandtab ts=4 sw=4 : -->
+<!-- http://jlighttpd.ly.lan/onsen/mr.html -->
+<head>
+<meta charset="UTF-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!--
+<meta content='width=device-width; initial-scale=1.0; maximum-scale=1.0; user-scalable=0;' name='viewport' />
+<meta content='width=device-width; initial-scale=1.0; maximum-scale=1.0; user-scalable=0;' name='viewport' />
+-->
+<meta content='True' name='HandheldFriendly' />
+<meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
+<link rel="manifest" href="manifest.json">
+  <title>WWW</title>
+<style type="text/css">
+html{font-size:110%;}
+@media(min-width:60em){html{font-size: 300%}}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {}
+/*background-image: linear-gradient(0deg, #ccc, #ccc 50%, transparent 50%);*/
+#rootbip {
+    float: left;
+    text-align: left;
+}
+#back {
+    float: right;
+    text-align: right;
+    visibility: hidden;
+}
+#rootbip, #back, #title_parent {
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+#rootbip > span, #back > span, #title {
+    padding-left: 30px;
+    padding-right: 30px;
+}
+.topbutton {
+    width: 50%;
+    z-index: 2;
+}
+.bordertop {
+}
+#title_parent {
+}
+#title_parent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+}
+#title {
+    display: table;
+    margin: 0 auto;
+    font-size: 120%;
+}
+#content {
+    clear: both;
+    /*border-top: 2px inset #ccc;*/
+}
+a, a:visited, a:active {
+    text-decoration: none;
+    color: black;
+    display: block;
+    z-index: 1;
+}
+.bold {
+    font-weight: bold;
+}
+.even {
+}
+.odd {
+    background-color: #dadfe1; /* #ffffee; */
+}
+#title_parent {
+    background-color: #446cb3;
+}
+.blue {
+    /*color: rgba(38,100,171,0.81);*/
+    color: white;
+}
+
+body, html {
+    font-family: sans-serif;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+ body { cursor: pointer; }
+.item {
+    margin: 0px;
+    padding: 20px;
+}
+/*.item:not(:first-child) { */
+.item {
+    border-top: 1px solid #666;
+}
+.item:last-child {
+    border-bottom: 1px solid #666;
+}
+.size150 { font-size: 150%; }
+.size120 { font-size: 120%; }
+*:not(input):not(textarea):not(select) {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+#iframemp3 {
+    display: none;
+}
+#iframe {
+    display: none;
+    height: 100%;
+}
+#iframe, #parent {
+    position: relative;
+    top: 0;
+    left: 0;
+    border: 0;
+    width: 100%;
+}
+#toprow {
+    flex: 0 0 auto;
+}
+#content {
+    overflow: auto;
+    flex: 1 1 auto;
+    /*margin-top: 10px;*/
+}
+.box {
+  display: flex;
+  flex-flow: column;
+  height: 100%;
+}
+/*
+* {
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+*/
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  vertical-align: middle;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {display:none;}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+</style>
+</head>
+<body>
+<div class="box">
+    <div id="toprow">
+        <div id="rootbip" class="bold blue topbutton"><span>&#9776</span></div>
+        <div id="back" class="blue topbutton"><span><span class="bold">&#9668;</span> Back</span></div>
+        <!--
+        <span id="title" class="blue">Empty Title</span>
+        -->
+        <div id="title_parent" class="bordertop ">
+            <div id="title" class="blue">Empty Title</div>
+        </div>
+    </div>
+    <div id="content">
+        <div id="parent">Parent</div>
+        <iframe id="iframe" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="iframemp3"></iframe>
+    </div>
+</div>
+<script type="text/javascript">
+var userAgent = navigator.userAgent.toLowerCase();
+var isiPhone = (userAgent.indexOf('iphone') != -1 || userAgent.indexOf('ipod') != -1) ? true : false;
+clickEvent = isiPhone ? 'tap' : 'click';
+
+var rootH = {'name':'Aclens', 'children':[0
+,{'name':'Volley','children': [0
+    ,{'name':'Championnat Dinos',                    'link': 'https://www.svrv.ch/game-center?sport=indoor&gender=mixed&season=2026&i_tab=Easy+League&i_region=SVRV&i_league=7258&i_phase=14256&i_group=30269'}
+    ,{'name':'Championnat Rusteze',                  'link': 'https://volley-wellness.com/table/m-b-2026-2027/'}
+    ]
+}
+,{'name':'Meteo','children': [0
+    ,{'name':'meteosuisse cloud',           'link': 'https://www.meteosuisse.admin.ch/home.html?tab=clouds'}
+    ,{'name':'Radar romandie.com',          'link': 'https://www.romandie.com/meteo'}
+    ,{'name':'Radar Landi',                 'link': 'http://www.landi.ch/wetter/niederschlagsradar'}
+    ]
+}
+,{'name':'refresh','javascript': 'location.reload(true);'}
+]};
+
+stackA = []
+allsA = []
+currH = null;
+var assign_id = function(foH)
+{    var i;
+    var k;
+    var s;
+    var cH;
+    var cA;
+    if (!('id' in foH))
+    {    i = allsA.length;
+        foH['id'] = i;
+        allsA[i] = foH
+    }
+    if ('children' in foH)
+    {    cA = foH['children'];
+        for (k = 0, s = cA.length; k < s; ++k)
+        {    cH = cA[k];
+            if (!cH)
+            {    continue;
+            }
+            assign_id(cH);
+        }
+    }
+};
+assign_id (rootH);
+var assign_parent = function(foH, paH)
+{
+    if (!('parent' in foH))
+    {    foH['parent'] = paH
+    }
+};
+var clearScreen = function()
+{
+    setHtml('parent', '');
+}
+var setHtml = function(id, html, append)
+{
+    var e = g(id);
+    if (append)
+        e.innerHTML += html;
+    else
+        e.innerHTML = html;
+};
+var setTitle = function(title)
+{    setHtml('title', title);
+};
+var draw = function (foH, i)
+{    var rA = []
+    var k = -1;
+    if (i % 2 === 0)
+    {    cString = 'even';
+    }
+    else
+    {    cString = 'odd';
+    }
+    if ('link' in foH)
+    {
+        rA[++k] = '<a class="item ';
+        rA[++k] = cString;
+        rA[++k] = '" id="elem-';
+        rA[++k] = foH['id'];
+        rA[++k] = '" href="';
+        rA[++k] = foH['link'];
+        rA[++k] = '" target="_blank">';
+        rA[++k] = foH['name'];
+        rA[++k] = '</a>';
+    }
+    /*
+    else if ('javascript' in foH)
+    {
+        rA[++k] = '<div class="item" id="elem-';
+        rA[++k] = foH['id'];
+        rA[++k] = '" on';
+        rA[++k] = clickEvent;
+        rA[++k] = '="';
+        rA[++k] = foH['javascript'];
+        rA[++k] = '">';
+        rA[++k] = foH['name'];
+        rA[++k] = '</div>';
+    }
+    */
+    else if ('toggle' in foH)
+    {
+        rA[++k] = '<div class="item ';
+        rA[++k] = cString;
+        rA[++k] = '" id="elem-';
+        rA[++k] = foH['id'];
+        rA[++k] = '"><span>';
+        rA[++k] = foH['name'];
+        rA[++k] = '</span><span style="float:right;">';
+        rA[++k] = '<label class="switch"><input type="checkbox" class="mroption skipmy" id="toggle-';
+        rA[++k] = foH['id'];
+        rA[++k] = '" ';
+        rA[++k] = ('checked' in foH && foH['checked']) ? 'checked="yes"' : '';
+        rA[++k] = '><div class="slider round"></div></label>';
+        rA[++k] = '</span>';
+        rA[++k] = '</div>';
+    }
+    else
+    {
+        rA[++k] = '<div class="item ';
+        rA[++k] = cString;
+        rA[++k] = '" id="elem-';
+        rA[++k] = foH['id'];
+        rA[++k] = '">';
+        rA[++k] = foH['name'];
+        rA[++k] = '</div>';
+    }
+    setHtml('parent', rA.join(''), true);
+
+};
+window.onpopstate = function()
+{    //console.log('onpopstate', arguments.length, arguments);
+    console.log("location: " + document.location + ", state: " + JSON.stringify(event.state));
+    // console.log(JSON.stringify(stackA));
+    if (event.state)
+    {    stackA = event.state;
+    }
+    else
+    {    go();
+        return;
+    }
+    doFromStack();
+    // doScreen(allsA[stackA.pop()]);
+};
+var basename = /[^/]+$/.exec(location.pathname)[0];
+var push = function(foH)
+{   var i,k,s;
+    i = foH['id'];
+    for (k = stackA.length - 1; k >= 0; --k)
+    {    if (stackA[k] === i)
+        {    stackA.splice(k, 1);
+        }
+    }
+    if (stackA.length === 0 && i !== 0 ||
+        stackA[0] !== 0) // when loading the page with an anchor, the sta
+    {    stackA.splice(0, 0, 0);
+    }
+    stackA.push(i);
+    console.log('pushed state ' + JSON.stringify(stackA));
+    //history.pushState(stackA, '', basename + '#' + foH['id']);
+};
+var setBackVisibility = function()
+{
+    g('back').style.visibility =
+        (stackA.length <= 1 || peek() === 0) ? 'hidden' : 'visible';
+}
+var g = function(id)
+{    return document.getElementById(id);
+};
+var my_reload = function()
+{   location.replace('/onsen/mr.html');
+};
+var showIframe = function()
+{
+    g('parent').style.display = 'none';
+    g('iframe').style.display = 'block';
+};
+var showElems = function()
+{
+    g('parent').style.display = 'block';
+    g('iframe').style.display = 'none';
+};
+var doScreen = function(foH)
+{    var k,i,s,cA,cH;
+
+    clearScreen();
+    push(foH);
+    setBackVisibility();
+    showElems();
+
+
+    setTitle(foH['name']);
+    if ('children' in foH)
+    {    cA = foH['children'];
+        for (k = 0, i = 0, s = cA.length; k < s; ++k)
+        {    cH = cA[k];
+            if (!cH)
+            {    continue;
+            }
+            draw(cH, i);
+            i = i + 1;
+        }
+    }
+    setTimeout(clearIframe, 0);
+};
+var clearIframe = function()
+{    var oIframe = g('iframe');
+    var cDiv;
+
+    if (!oIframe.src)
+    {    return;
+    }
+    cDiv = g('content');
+    cDiv.removeChild(oIframe);
+    var bIframe = document.createElement('IFRAME');
+    bIframe.id = 'iframe';
+    cDiv.appendChild(bIframe);
+};
+var peek = function()
+{    return stackA[stackA.length - 1];
+};
+var back = function()
+{
+    history.back();
+    /*
+    stackA.pop();
+    doFromStack();
+    history.replaceState(stackA, '', basename + '#' + peek()['id']);
+    */
+}
+var doFromStack = function()
+{
+    if (stackA.length <= 0)
+    {    root();
+    }
+    else
+    {    doScreen(allsA[stackA[stackA.length - 1]]);
+    }
+};
+var anime = function(elem, callback, iter)
+{    //console.log('anime', elem, iter);
+    iter = iter || 0;
+    var bA = [
+        '#f00',
+        '#f11',
+        '#f22',
+        '#f33',
+        '#f44',
+        '#f55',
+        '#f66',
+        '#f77',
+        '#f88',
+        '#f99',
+        '#faa',
+        '#fbb',
+        '#fcc',
+        '#fdd',
+        '#fee',
+        ''
+        ]
+    if (iter == bA.length)
+    {    if (callback)
+        {    callback();
+        }
+        return;
+    }
+    elem.style.backgroundColor = bA[iter];
+
+    setTimeout(anime.bind(window, elem, callback, iter + 1), 0);
+}
+/*
+var bind = function(context) {
+    if (arguments.length < 2 && typeof arguments[0] === 'undefined') return this;
+    var __method = this, args = slice.call(arguments, 1);
+    return function() {
+      var a = merge(args, arguments);
+      return __method.apply(context, a);
+    }
+}
+function merge(object) {
+    return this.clone().update(object);
+}
+*/
+var root = function()
+{
+    //push(rootH);
+    stackA.length = 0;
+    doScreen(rootH);
+    history.replaceState(stackA, '', basename + '#' + peek());
+};
+var browse = function(sH)
+{
+    doScreen(sH);
+    history.pushState(stackA, '', basename + '#' + peek());
+};
+var find_deepest_span = function(f)
+{   var g = f;
+    while (true)
+    {   if (g.tagName && g.tagName.toLowerCase() == 'span')
+        {    return g;
+        }
+        if (!g.firstChild)
+            return f;
+        g = g.firstChild;
+    }
+};
+
+
+var ajax = {};
+ajax.x = function () {
+    if (typeof XMLHttpRequest !== 'undefined') {
+        return new XMLHttpRequest();
+    }
+    var versions = [
+        "MSXML2.XmlHttp.6.0",
+        "MSXML2.XmlHttp.5.0",
+        "MSXML2.XmlHttp.4.0",
+        "MSXML2.XmlHttp.3.0",
+        "MSXML2.XmlHttp.2.0",
+        "Microsoft.XmlHttp"
+    ];
+
+    var xhr;
+    for (var i = 0; i < versions.length; i++) {
+        try {
+            xhr = new ActiveXObject(versions[i]);
+            break;
+        } catch (e) {
+        }
+    }
+    return xhr;
+};
+
+
+_setElemBackgroundColor_elem = null;
+var setElemBackgroundColor = function(elem, color)
+{   if (_setElemBackgroundColor_elem && _setElemBackgroundColor_elem != elem)
+    {   _setElemBackgroundColor_elem.style.backgroundColor = '';
+    }
+    _setElemBackgroundColor_elem = elem;
+    if (!elem) return;
+    elem.style.backgroundColor = color;
+};
+var log = function(a) {
+    console.log(new Date().toString() + " " + a);
+};
+
+_retry_settimeout = null;
+_retry_last_non_retry = 0;
+ajax.send = function (url, callback, method, data, async, elem, _retry) {
+    if (async === undefined) {
+        async = true;
+    }
+    if (_retry)
+    {   if ((Date.now() - _retry_last_non_retry) > (3 * 60 * 1000))
+        {   // stop retrying after three minutes
+            log("Giving up retry to " + url);
+            if (elem)
+            {   elem.innerHTML += " RETRY_EXCEEDED";
+                setElemBackgroundColor(elem, '#f88');
+            }
+            return;
+        }
+        log("Retry " + url);
+    }
+    else
+    {   _retry_last_non_retry = Date.now();
+        if (_retry_settimeout)
+        {   clearTimeout(_retry_settimeout);
+            _retry_settimeout  = null;
+            log("Ajax.send  (aborting other request) to " + url);
+        }
+        else
+        {   log("Ajax.send to " + url);
+        }
+    }
+    var x = ajax.x();
+    x.open(method, url, async);
+    x.timeout = 45 * 1000; // default is to never timeout (so never call the client ontimeout event, leaving the server (and consecutive reverse-proxies) to close the connection, possibly returning an HTTP 499 which would trigger a retry
+    setElemBackgroundColor(elem, '#666');
+    if (elem)
+    {
+        x.ontimeout = function () { elem.innerHTML += " TIMEOUT"; };
+        x.onabort     = function () { elem.innerHTML += " ABORT"; };
+        //x.onloadstart = function () { elem.innerHTML += " loadstart"; setElemBackgroundColor(elem, '#a0a'); }
+        x.onprogress = function (e) { if (e.loaded > 0) setElemBackgroundColor(elem, '#a0a'); }; // if more than 0 bytes have been sent back
+    }
+    x.onerror     = function () {
+        if (elem)
+        {   elem.innerHTML += " ERROR";
+            if (elem) elem.innerHTML += " #" + x.statusText;
+        }
+        _retry_settimeout = setTimeout(function() { ajax.send(url, callback, method, data, async, elem, true); }, 5000);
+    };
+    x.onreadystatechange = function () {
+        console.log("onreadystatechange " + x.readyState + " " + new Date());
+        switch (x.readyState)
+        {
+        case 0: setElemBackgroundColor(elem, '#303'); break;
+        case 1: setElemBackgroundColor(elem, '#606'); break;
+        case 2: setElemBackgroundColor(elem, '#909'); break;
+        case 3: setElemBackgroundColor(elem, '#a0a'); break;
+        case 4:
+            if (x.status === 0)
+            {   return;
+            }
+            else if (x.status >= 200 && x.status < 300 || x.status === 304)
+            {   setElemBackgroundColor(elem, '#0f0');
+            }
+            else if (x.status === 499)
+            {   log("Likely intermediate proxy client timeout, not retrying");
+                if (elem)
+                {   elem.innerHTML += " TIMEOUT_499";
+                }
+                return;
+            }
+            else if (x.status >= 300 && x.status < 500)
+            {   setElemBackgroundColor(elem, '#00f');
+                if (elem) elem.innerHTML += " HTTP/" + x.status;
+            }
+            else
+            {   setElemBackgroundColor(elem, '#f00');
+                if (elem) elem.innerHTML += " HTTP/" + x.status;
+            }
+            _retry_settimeout = null;
+            setTimeout(function() { setElemBackgroundColor(elem, ''); }, 20 * 60 * 1000);
+            callback(x.responseText)
+            break;
+        }
+    };
+    if (method == 'POST') {
+        x.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+    }
+    x.send(data)
+};
+
+ajax.get = function (url, data, callback, async, elem) {
+    var query = [];
+    for (var key in data) {
+        query.push(encodeURIComponent(key) + '=' + encodeURIComponent(data[key]));
+    }
+    var c = url.indexOf('?') >= 0 ? '&' : '?';
+    ajax.send(url + (query.length ? c + query.join('&') : ''), callback, 'GET', null, async, elem);
+};
+
+ajax.post = function (url, data, callback, async, elem) {
+    var query = [];
+    for (var key in data) {
+        query.push(encodeURIComponent(key) + '=' + encodeURIComponent(data[key]));
+    }
+    ajax.send(url, callback, 'POST', query.join('&'), async, elem)
+};
+
+var mroptions = function() {
+    var k;
+    var bA;
+    var cInput;
+    var rH;
+    var sH;
+    var j;
+
+    rH = {};
+    bA = document.getElementsByClassName('mroption');
+    for (k = bA.length - 1; k >= 0; --k)
+    {    cInput = bA[k];
+        j = parseInt(cInput.id.substring("toggle-".length));
+        sH = allsA[j];
+        rH[sH['toggle']] = cInput.checked;
+    }
+    console.log('mroptions', rH);
+    return rH;
+}
+var my = function(e) {
+    var f;
+    var sH;
+    console.log('my', e.target)
+               try {toggleFullscreen(); } catch (err) {}
+    if (!e || !e.target)
+    {    return;
+    }
+    f = e.target;
+    while ((!f.id || f.className.indexOf('skipmy') >= 0)&& f.parentElement)
+    {    f = f.parentElement;
+        if (f.tagName.toLowerCase() == 'body')
+        {    return;
+        }
+    }
+    i = f.id
+    console.log('my ' + i);
+    if (i == 'back')
+    {    f = find_deepest_span(f);
+        anime(f, back);
+    }
+    else if (i == 'rootbip')
+    {    f = find_deepest_span(f);
+         anime(f, root);
+    }
+    else if (i.indexOf('elem-') === 0)
+    {
+        var j = parseInt(i.substring("elem-".length));
+        sH = allsA[j];
+        if ('link_background' in sH)
+        {   // g('iframe').src = sH['link_background'];
+            //loadXMLDoc(sH['link_background']);
+
+            ajax.post(sH['link_background'], mroptions(), function() {}, true, f);
+            // anime(f);
+        }
+        else if ('link_neato' in sH)
+        {   ajax.post(convert_neato_url(sH['link_neato']), mroptions(), function() {}, true, f);
+            //anime(f, my_reload);
+        }
+        else if ('link_spa' in sH)
+        {   ajax.post(sH['link_spa'], mroptions(), function() {}, true, f);
+            //anime(f, my_reload);
+        }
+        else if ('javascript' in sH)
+        {    anime(f, myeval.bind(sH, sH['javascript']));
+        }
+        else if ('link' in sH)
+        {    anime(f);
+        }
+        else if ('link_iframe' in sH)
+        {
+            g('iframe').src = sH['link_iframe'];
+            setTitle(sH['name']);
+            history.pushState(stackA, '', basename + '#' + peek());
+            anime(f, showIframe);
+            setBackVisibility();
+        }
+        else if ('toggle' in sH)
+        {
+            g('toggle-' + sH['id']).checked = !g('toggle-' + sH['id']).checked;
+            anime(f);
+            // noop
+        }
+        else if ('link_iframemp3' in sH)
+        {
+            g('iframemp3').src = sH['link_iframemp3'];
+            anime(f);
+        }
+        else
+        {
+            anime(f, browse.bind(window, sH));
+        }
+
+    }
+};
+var myeval = function(js)
+{
+    eval(js);
+};
+
+// console.log(clickEvent);
+if (isiPhone)
+{
+    if (false)
+    {    document.body.ontap = my;
+        // alert('iphone');
+    }
+    else
+    {   document.body.onclick = my;
+         document.body.ontap = my;
+    }
+}
+else
+{    document.body.onclick = my;
+}
+// onsole.log('attached');
+var toggleFullScreen = function() {
+  var doc = window.document;
+  var docEl = doc.documentElement;
+
+  var requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+  var cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+
+  if (1)
+  {
+    requestFullScreen.call(docEl);
+  }
+  else
+              {
+  if(!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+    requestFullScreen.call(docEl);
+  }
+  else {
+    cancelFullScreen.call(doc);
+  }
+               }
+};
+var go = function()
+{    var bA;
+    var sH;
+
+    if (location.hash && (bA = /^#(\d+)$/.exec(location.hash)))
+    {    sH = allsA[parseInt(bA[1])];
+        push(sH);
+        doScreen(sH);
+    }
+    else
+    {    root();
+    }
+    setTimeout(function(){
+           // This hides the address bar:
+           window.scrollTo(0, 1);
+       }, 0);
+}
+go();
+
+
+</script></body></html>

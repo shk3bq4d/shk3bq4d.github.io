@@ -1,0 +1,14 @@
+CACHE MANIFEST
+# PLACEHOLDER
+#
+#/theme.css
+#/logo.gif
+#/main.js
+/onsen/mr.html
+
+NETWORK:
+login.asp
+*
+
+FALLBACK:
+#/html/ /offline.html
